@@ -37,8 +37,16 @@ const G = {
             customClass: this.baseSwalClasses,
         })
 
+        // When running inside the overlay iframe, skip the fixed-width scaling —
+        // the iframe is already full-screen so we let CSS handle sizing.
+        const isInsideIframe = window.self !== window.top
         const scaleMainContainer = () => {
             if (!G.mainContainer) return
+            if (isInsideIframe) {
+                G.mainContainer.style.scale = '1'
+                G.mainContainer.style.height = '100vh'
+                return
+            }
             const scale = window.innerWidth < G.targetWidth ? window.innerWidth / G.targetWidth : 1
             G.mainContainer.style.scale = `${scale}`
             G.mainContainer.style.height = `${100 / scale}vh`

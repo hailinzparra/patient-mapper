@@ -8,6 +8,19 @@ body {
     background-color: #ffffff;
 }
 
+/* When running inside an iframe overlay, fill the full viewport */
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+#main-container {
+    width: 100%;
+    height: 100% !important; /* override the JS-computed height when in iframe */
+    transform-origin: top left;
+}
+
 ::-webkit-scrollbar {
     width: 4px;
     height: 4px;

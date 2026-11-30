@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
-    "name": "Patient Mapper v3.9.5",
-    "version": "3.9.5",
+    "name": "Patient Mapper v4.0.0",
+    "version": "4.0.0",
     "description": "Maps hospital patients.",
     "permissions": ["tabs", "storage", "scripting", "activeTab"],
     "host_permissions": [
@@ -32,8 +32,32 @@
                 "http://192.168.13.10/*",
                 "http://172.166.182.12/*"
             ],
-            "js": ["/src/js/database.min.js", "/src/js/content.js"],
+            "js": ["/src/js/database.min.js", "/src/js/content.js", "/src/js/launcher.js"],
             "run_at": "document_end"
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "popup.html",
+                "src/css/popup.css",
+                "src/js/*.js",
+                "src/js/lib/*.js",
+                "src/icons/*.png"
+            ],
+            "matches": [
+                "https://api.rsudsoediranms.com/*",
+                "https://apirssoehadi.sragenkab.go.id/*",
+                "http://192.168.13.3/*",
+                "http://192.168.13.4/*",
+                "http://192.168.13.5/*",
+                "http://192.168.13.6/*",
+                "http://192.168.13.7/*",
+                "http://192.168.13.8/*",
+                "http://192.168.13.9/*",
+                "http://192.168.13.10/*",
+                "http://172.166.182.12/*"
+            ]
         }
     ],
     "action": {
