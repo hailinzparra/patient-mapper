@@ -429,9 +429,9 @@ class SoediranClinicalNotesContext extends BaseClinicalNotesContext {
 
         const creatorType = creatorTypeMap[raw.JENIS] || ClinicalNote.CREATOR_TYPES.UNKNOWN
 
-        const type = (raw.ADIME !== '0' || creatorType === ClinicalNote.CREATOR_TYPES.NUTRITIONIST)
+        const type = ((raw.ADIME !== '0' && raw.ADIME !== 0) || creatorType === ClinicalNote.CREATOR_TYPES.NUTRITIONIST)
             ? ClinicalNote.TYPES.ADIME
-            : (raw.STATUS_SBAR !== '0' ? ClinicalNote.TYPES.SBAR : ClinicalNote.TYPES.SOAP)
+            : ((raw.STATUS_SBAR !== '0' && raw.STATUS_SBAR !== 0) ? ClinicalNote.TYPES.SBAR : ClinicalNote.TYPES.SOAP)
 
         const staff = raw.REFERENSI?.TENAGA_MEDIS
         const staffName = `${staff?.GELAR_DEPAN ? `${staff.GELAR_DEPAN} ` : ''}${staff?.NAMA || ''}${staff?.GELAR_BELAKANG ? `, ${staff.GELAR_BELAKANG}` : ''}`
@@ -449,8 +449,8 @@ class SoediranClinicalNotesContext extends BaseClinicalNotesContext {
                 type: creatorType,
             },
             timestamp: Utils.toLocalISOString(new Date(raw.TANGGAL)),
-            verification: raw.VERIFIKASI !== '0' ? {
-                isVerified: raw.REFERENSI?.VERIFIKASI?.STATUS === '1',
+            verification: (raw.VERIFIKASI !== '0' && raw.VERIFIKASI !== 0) ? {
+                isVerified: (raw.REFERENSI?.VERIFIKASI?.STATUS === '1' || raw.REFERENSI?.VERIFIKASI?.STATUS === 1),
                 id: String(raw.VERIFIKASI),
                 verificatorName: (() => {
                     const n = raw.REFERENSI?.VERIFIKASI?.REFERENSI?.PENGGUNA
@@ -460,7 +460,9 @@ class SoediranClinicalNotesContext extends BaseClinicalNotesContext {
                     const c = n.GELAR_BELAKANG ? `, ${n.GELAR_BELAKANG}` : ''
                     return `${a}${b}${c}`.trim()
                 })(),
-                timestamp: Utils.toLocalISOString(new Date(raw.REFERENSI?.VERIFIKASI?.TANGGAL)),
+                timestamp: raw.REFERENSI?.VERIFIKASI?.TANGGAL
+                    ? Utils.toLocalISOString(new Date(raw.REFERENSI?.VERIFIKASI?.TANGGAL))
+                    : 0,
             } : null,
         })
     }
