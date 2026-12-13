@@ -3623,7 +3623,8 @@ export class MyPatientsRenderer {
         })
     }
     shareAndExportDrawer() {
-        const activeListName = this.patientList?.name || 'Active List'
+        const activeListName = `${this.patientList?.name || 'Active List'}${this.patientList?.patients?.length ? ` (${this.patientList.patients.length} records)` : ''}`
+        // TODO records use its own badge with blue color
         const c = Utils.DOM.createElement
         let activeMode = 'HANDOVER'
 
