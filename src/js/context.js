@@ -1,6 +1,7 @@
 import { VaultDriver } from './utils.js'
 import { SOEDIRAN_DATABASE, ApiSoediranDriver } from './api-soediran.js'
 import { SOEHADI_DATABASE, ApiSoehadiDriver } from './api-soehadi.js'
+import { WONOGIRI_DATABASE, ApiWonogiriDriver } from './api-wonogiri.js'
 
 export const HOSPITAL_REGISTRY = {
     [ApiSoediranDriver.SYSTEM_NAME]: {
@@ -16,6 +17,13 @@ export const HOSPITAL_REGISTRY = {
         driver: ApiSoehadiDriver,
         database: SOEHADI_DATABASE,
         wardOptions: SOEHADI_DATABASE.wardOptions,
+    },
+    [ApiWonogiriDriver.SYSTEM_NAME]: {
+        id: ApiWonogiriDriver.HID,
+        name: ApiWonogiriDriver.NAME,
+        driver: ApiWonogiriDriver,
+        database: WONOGIRI_DATABASE,
+        wardOptions: WONOGIRI_DATABASE.wardOptions,
     },
 }
 
